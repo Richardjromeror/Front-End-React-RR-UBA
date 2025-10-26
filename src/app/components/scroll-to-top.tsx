@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button"
 export default function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false)
 
-  // Mostrar botón cuando se desplaza hacia abajo
   useEffect(() => {
     const toggleVisibility = () => {
       if (window.scrollY > 500) {
@@ -21,7 +20,6 @@ export default function ScrollToTop() {
     return () => window.removeEventListener("scroll", toggleVisibility)
   }, [])
 
-  // Función para volver al inicio
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,

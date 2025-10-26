@@ -37,7 +37,6 @@ interface ShoppingCartProps {
   phoneNumber: string
 }
 
-// Componente para mostrar un ítem del carrito
 const CartItem = ({
   item,
   onUpdateQuantity,
@@ -106,7 +105,6 @@ const CartItem = ({
   )
 }
 
-// Componente para el resumen del pedido
 const OrderSummary = ({ totalPrice }: { totalPrice: number }) => (
   <div className="space-y-2 ml-4">
     <div className="flex justify-between">
@@ -125,7 +123,6 @@ const OrderSummary = ({ totalPrice }: { totalPrice: number }) => (
   </div>
 )
 
-// Componente para el carrito vacío
 const EmptyCart = () => (
   <div className="flex flex-col items-center justify-center h-[50vh] text-center px-4">
     <ShoppingBag className="h-12 w-12 text-muted-foreground mb-4" />
@@ -150,7 +147,6 @@ export default function ShoppingCart({
   const [totalItems, setTotalItems] = useState(0)
   const [totalPrice, setTotalPrice] = useState(0)
 
-  // Calcular totales cuando cambia el carrito
   useEffect(() => {
     const items = cartItems.reduce((total, item) => total + item.quantity, 0)
     const price = cartItems.reduce((total, item) => total + item.price * item.quantity, 0)
@@ -159,7 +155,6 @@ export default function ShoppingCart({
     setTotalPrice(price)
   }, [cartItems])
 
-  // Función para enviar pedido por WhatsApp
   const handleWhatsAppCheckout = () => {
     if (cartItems.length === 0) {
       alert("Tu carrito está vacío")
@@ -210,7 +205,6 @@ export default function ShoppingCart({
           <EmptyCart />
         ) : (
           <div className="flex flex-col h-full">
-            {/* Área de desplazamiento con altura fija */}
             <ScrollArea className="flex-1 max-h-[60vh] pr-4">
               <div className="space-y-4 py-2 ml-4">
                 {cartItems.map((item) => (
@@ -224,7 +218,6 @@ export default function ShoppingCart({
               </div>
             </ScrollArea>
 
-            {/* Sección fija en la parte inferior */}
             <div className="mt-auto pt-4 border-t">
               <OrderSummary totalPrice={totalPrice} />
 
