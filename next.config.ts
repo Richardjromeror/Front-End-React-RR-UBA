@@ -1,16 +1,18 @@
 import type { NextConfig } from "next";
 
 const nextConfig = {
-    // Agrega la configuración del host de tu API local
     images: {
+        // Agrega tu IP pública de Laravel aquí
         remotePatterns: [
             {
                 protocol: 'http',
-                hostname: '127.0.0.1',
-                port: '8000', // Asegúrate de incluir el puerto
-                pathname: '/storage/**' // Permite cualquier path dentro de /storage/
+                hostname: '35.175.110.236',
+                port: '',
+                pathname: '/storage/productos/**', // Opcional, pero recomendado
             },
         ],
+        // Si usas una versión anterior a Next 13.4, usa 'domains':
+        // domains: ['35.175.110.236'], 
     },
 };
 

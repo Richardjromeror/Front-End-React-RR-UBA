@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 
 
 // CONSTANTES Y TIPOS
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = "http://35.175.110.236";
 const API_ENDPOINT = `${API_BASE_URL}/api/admin/productos`;
 
 // Opciones de disponibilidad

@@ -25,7 +25,7 @@ import {
 
 
 const WHATSAPP_NUMBER = "584120130202"
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = "http://35.175.110.236";
 const API_CATALOG_URL = `${API_BASE_URL}/api/catalogo`;
 const IMAGE_BASE_URL = `${API_BASE_URL}/storage/`
 
