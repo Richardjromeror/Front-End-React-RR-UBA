@@ -136,7 +136,7 @@ export default function AdminProductsPage() {
         try {
             // Se usa la ruta con /eliminar tal como la tenías
             const response = await fetch(`${API_PRODUCT_DELETE_BASE_URL}/${productId}/eliminar`, {
-                method: 'DELETE', 
+                method: 'POST', 
                 headers: {
                     'Authorization': `Bearer ${token}`,
                 },
