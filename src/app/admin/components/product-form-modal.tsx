@@ -38,11 +38,11 @@ interface ProductFormModalProps {
 
 export default function ProductFormModal({ mode, productToEdit, onProductSaved }: ProductFormModalProps) {
     
-    const MOCK_CATEGORIES = [
-        { id: 1, nombre: 'Electrónica' },
-        { id: 2, nombre: 'Ropa' },
-        { id: 3, nombre: 'Hogar' },
-    ];
+    // const MOCK_CATEGORIES = [
+    //     { id: 1, nombre: 'Electrónica' },
+    //     { id: 2, nombre: 'Ropa' },
+    //     { id: 3, nombre: 'Hogar' },
+    // ];
     
     const [isLoading, setIsLoading] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -132,7 +132,7 @@ export default function ProductFormModal({ mode, productToEdit, onProductSaved }
             const isEditMode = mode === 'edit' && productToEdit?.id;
             const url = isEditMode ? `${API_ENDPOINT}/${productToEdit!.id}` : API_ENDPOINT;
             
-            let requestMethod = 'POST'; 
+            const requestMethod = 'POST'; 
             
             if (isEditMode) {
                 formData.append('_method', 'POST'); 

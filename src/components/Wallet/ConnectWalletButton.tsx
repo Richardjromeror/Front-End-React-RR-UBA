@@ -5,7 +5,7 @@ import { web3Modal } from '../../lib/web3';
 
 const ConnectWalletButton = () => {
   const [account, setAccount] = useState<string | null>(null);
-  const [provider, setProvider] = useState<BrowserProvider | null>(null);
+  const [, setProvider] = useState<BrowserProvider | null>(null);
 
   const connectWallet = async () => {
     if (!web3Modal) return;
