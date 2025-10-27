@@ -1,18 +1,30 @@
+// next.config.js
+
 import type { NextConfig } from "next";
 
 const nextConfig = {
+    // 1. CONFIGURACIÓN DEL PROXY (AÑADIR ESTO) ⬇️
+    async rewrites() {
+        return [
+            {
+                // La ruta que usarás en tu código (ej: fetch('/api/v1/catalogo'))
+                source: '/api/v1/:path*', 
+                // La URL de tu backend que no tiene HTTPS
+                destination: 'http://35.175.110.236/api/:path*', 
+            },
+        ];
+    },
+    // 2. CONFIGURACIÓN DE LAS IMÁGENES (MODIFICAR PROTOCOLO) ⬇️
     images: {
-        // Agrega tu IP pública de Laravel aquí
         remotePatterns: [
             {
-                protocol: 'https',
+                // ¡CAMBIA 'https' a 'http' aquí!
+                protocol: 'http', 
                 hostname: '35.175.110.236',
                 port: '',
-                pathname: '/storage/productos/**', // Opcional, pero recomendado
+                pathname: '/storage/productos/**',
             },
         ],
-        // Si usas una versión anterior a Next 13.4, usa 'domains':
-        // domains: ['35.175.110.236'], 
     },
 };
 

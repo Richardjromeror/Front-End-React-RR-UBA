@@ -17,11 +17,11 @@ import ProductCard from "../../components/product-card";
 // import { AlertDialog, ... } from "@/components/ui/alert-dialog"; 
 
 // CONSTANTES Y TIPOS (Ajusta si tus URLs son diferentes)
-const API_BASE_URL = "http://35.175.110.236";
-const API_CATALOG_URL = `${API_BASE_URL}/api/catalogo`;
+//const API_BASE_URL = "http://35.175.110.236";
+const API_CATALOG_URL = `/api/catalogo`;
 // NOTA: Usamos /api/admin/productos/{id}/eliminar como se ve en tu función
-const API_PRODUCT_DELETE_BASE_URL = `${API_BASE_URL}/api/admin/productos`; 
-const IMAGE_BASE_URL = `${API_BASE_URL}/storage/`;
+const API_PRODUCT_DELETE_BASE_URL = `/api/admin/productos`; 
+const IMAGE_BASE_URL = `/storage/`;
 
 // Opciones de disponibilidad para mapeo
 type ProductAvailability = 'disponible' | 'agotado' | 'oculto';

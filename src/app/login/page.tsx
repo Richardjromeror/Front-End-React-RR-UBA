@@ -6,7 +6,7 @@ import Link from 'next/link';
 import styles from './login.module.css';
 import { Button } from '@/components/ui/button';
 
-const LARAVEL_API_URL = 'http://localhost:8000/api/login'; 
+const LARAVEL_API_URL = '/api/login'; 
 
 async function iniciarSesion(email: string, password: string) {
     const cleanEmail = email.trim().toLowerCase();
