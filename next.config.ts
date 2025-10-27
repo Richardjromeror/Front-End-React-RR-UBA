@@ -8,7 +8,7 @@ const nextConfig = {
         return [
             {
                 // La ruta que usarás en tu código (ej: fetch('/api/v1/catalogo'))
-                source: '/api/v1/:path*', 
+                source: '/api/:path*', 
                 // La URL de tu backend que no tiene HTTPS
                 destination: 'http://35.175.110.236/api/:path*', 
             },
