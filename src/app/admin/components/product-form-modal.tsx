@@ -159,7 +159,9 @@ export default function ProductFormModal({ mode, productToEdit, onProductSaved }
             onProductSaved();
             setIsModalOpen(false);
             
-        } catch (_) {
+        } catch (error) {
+            console.log(error);
+            
             
         } finally {
             setIsLoading(false);

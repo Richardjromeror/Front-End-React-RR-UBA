@@ -151,7 +151,9 @@ export default function AdminProductsPage() {
             alert(`✅ Éxito: El producto "${productName}" ha sido eliminado permanentemente.`);
             fetchProducts();
             
-        } catch (_) {
+        } catch (error) {
+            console.log(error);
+            
 
         } finally {
             setProductToDelete(null); // Cerrar el modal al finalizar la operación
