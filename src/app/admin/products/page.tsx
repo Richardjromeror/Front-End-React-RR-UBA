@@ -17,7 +17,7 @@ import ProductCard from "../../components/product-card";
 // import { AlertDialog, ... } from "@/components/ui/alert-dialog"; 
 
 // CONSTANTES Y TIPOS (Ajusta si tus URLs son diferentes)
-const API_BASE_URL = "http://35.175.110.236";
+const API_BASE_URL = "https://35.175.110.236";
 const API_CATALOG_URL = `${API_BASE_URL}/api/catalogo`;
 // NOTA: Usamos /api/admin/productos/{id}/eliminar como se ve en tu función
 const API_PRODUCT_DELETE_BASE_URL = `${API_BASE_URL}/api/admin/productos`; 

@@ -5,7 +5,7 @@ const nextConfig = {
         // Agrega tu IP pública de Laravel aquí
         remotePatterns: [
             {
-                protocol: 'http',
+                protocol: 'https',
                 hostname: '35.175.110.236',
                 port: '',
                 pathname: '/storage/productos/**', // Opcional, pero recomendado
