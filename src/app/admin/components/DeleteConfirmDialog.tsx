@@ -11,11 +11,11 @@ import {
 import { Button } from "@/components/ui/button";
 
 interface DeleteConfirmDialogProps {
-    isOpen: boolean; 
+    isOpen: boolean;
     setIsOpen: (open: boolean) => void;
-    productName: string; 
-    productId: number; 
-    onConfirm: () => void; 
+    productName: string;
+    productId: number;
+    onConfirm: () => void;
 }
 
 export const DeleteConfirmDialog: React.FC<DeleteConfirmDialogProps> = ({
@@ -27,7 +27,7 @@ export const DeleteConfirmDialog: React.FC<DeleteConfirmDialogProps> = ({
 }) => {
 
     const handleConfirm = () => {
-        onConfirm(); 
+        onConfirm();
     };
 
     return (
@@ -38,21 +38,21 @@ export const DeleteConfirmDialog: React.FC<DeleteConfirmDialogProps> = ({
                         ⚠️ Confirmación de Eliminación
                     </DialogTitle>
                     <DialogDescription className="pt-2">
-                        Estás a punto de eliminar permanentemente el producto '{productName}' (ID: {productId}).
-                        <br/><br/>
+                        Est&apos;as a punto de eliminar permanentemente el producto &quot;{productName}&quot; (ID: {productId}).
+                        <br /><br />
                         **Esta acción es irreversible.** ¿Deseas continuar?
                     </DialogDescription>
                 </DialogHeader>
-                
+
                 <DialogFooter className="flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 pt-4">
-                    <Button 
-                        variant="outline" 
+                    <Button
+                        variant="outline"
                         onClick={() => setIsOpen(false)}
                     >
                         Cancelar
                     </Button>
-                    <Button 
-                        variant="destructive" 
+                    <Button
+                        variant="destructive"
                         onClick={handleConfirm}
                         className="bg-red-600 hover:bg-red-700"
                     >
