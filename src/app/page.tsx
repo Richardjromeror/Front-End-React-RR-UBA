@@ -41,7 +41,7 @@ interface RawProduct {
     id: number;
     nombre: string;
   } | null;
-  imagenes: any[];
+  //imagenes: any[];
 }
 
 interface HeroImage {
@@ -430,7 +430,7 @@ export default function Home() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-6 justify-center md:justify-start">
-                <Button size="lg" className="w-full sm:w-auto px-8 py-6 text-lg" onClick={(e) => scrollToSection(e as any, "carteras")}>
+                <Button size="lg" className="w-full sm:w-auto px-8 py-6 text-lg" >
                   Ver Colección
                 </Button>
                 <Button size="lg" variant="outline" className="w-full sm:w-auto px-8 py-6 text-lg">

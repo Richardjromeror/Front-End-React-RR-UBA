@@ -36,7 +36,7 @@ interface RawProduct {
     estado_disponibilidad: string; 
     foto_principal: string;
     categoria: { id: number; nombre: string; } | null;
-    imagenes: any[];
+    //imagenes: any[];
 }
 
 // INTERFACES LOCALES (Product) - Ampliado para edición
@@ -151,10 +151,8 @@ export default function AdminProductsPage() {
             alert(`✅ Éxito: El producto "${productName}" ha sido eliminado permanentemente.`);
             fetchProducts();
             
-        } catch (error: any) {
-            console.error("Error al eliminar el producto:", error);
-            // Mensaje de Fallo
-            alert(`❌ Fallo en la Eliminación: No se pudo eliminar el producto. Razón: ${error.message}`);
+        } catch (error) {
+
         } finally {
             setProductToDelete(null); // Cerrar el modal al finalizar la operación
         }

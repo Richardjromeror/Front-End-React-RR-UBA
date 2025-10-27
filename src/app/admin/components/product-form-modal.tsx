@@ -159,9 +159,8 @@ export default function ProductFormModal({ mode, productToEdit, onProductSaved }
             onProductSaved();
             setIsModalOpen(false);
             
-        } catch (error: any) {
-            console.error("Error al guardar el producto:", error);
-            setApiError(error.message || 'Error al conectar con el servidor.');
+        } catch (error) {
+            
         } finally {
             setIsLoading(false);
         }
