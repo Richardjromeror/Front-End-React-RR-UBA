@@ -14,7 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 
 // CONSTANTES Y TIPOS
 //const API_BASE_URL = "http://35.175.110.236";
-const API_ENDPOINT = `/api/admin/productos`;
+const API_ENDPOINT = `/api/v1/admin/productos`;
 
 // Opciones de disponibilidad
 type ProductAvailability = 'disponible' | 'agotado' | 'oculto';
