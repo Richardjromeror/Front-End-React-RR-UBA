@@ -38,7 +38,7 @@ export const DeleteConfirmDialog: React.FC<DeleteConfirmDialogProps> = ({
                         ⚠️ Confirmación de Eliminación
                     </DialogTitle>
                     <DialogDescription className="pt-2">
-                        Estás a punto de eliminar permanentemente el producto **"{productName}"** (ID: {productId}).
+                        Estás a punto de eliminar permanentemente el producto '{productName}' (ID: {productId}).
                         <br/><br/>
                         **Esta acción es irreversible.** ¿Deseas continuar?
                     </DialogDescription>
