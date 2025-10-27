@@ -26,8 +26,8 @@ import {
 
 const WHATSAPP_NUMBER = "584120130202"
 //const API_BASE_URL = "http://35.175.110.236";
-const API_CATALOG_URL = `/api/catalogo`;
-const IMAGE_BASE_URL = `/storage/`
+const API_CATALOG_URL = `/api/v1/catalogo`;
+const IMAGE_BASE_URL = `/img/`
 
 interface RawProduct {
   id: number;

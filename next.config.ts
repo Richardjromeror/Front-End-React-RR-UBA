@@ -8,9 +8,13 @@ const nextConfig = {
         return [
             {
                 // La ruta que usarás en tu código (ej: fetch('/api/v1/catalogo'))
-                source: '/api/:path*', 
+                source: '/api/v1/:path*', 
                 // La URL de tu backend que no tiene HTTPS
                 destination: 'http://35.175.110.236/api/:path*', 
+            },
+            {
+                source: '/img/:path*', // Nuevo prefijo
+                destination: 'http://35.175.110.236/storage/:path*', // URL de tu servidor de imágenes
             },
         ];
     },
