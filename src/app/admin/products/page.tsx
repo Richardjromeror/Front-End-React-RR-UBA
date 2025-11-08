@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { LogOut } from "lucide-react";
+import toast, { Toaster } from 'react-hot-toast';
 import { useRouter } from "next/navigation";
 
 // Componentes internos
@@ -119,46 +120,54 @@ export default function AdminProductsPage() {
         setProductToDelete({ id: product.id, name: product.name });
     };
 
-    // ⭐ FUNCIÓN DE ELIMINACIÓN REAL (SE EJECUTA AL CONFIRMAR EN EL MODAL)
     const handleDeleteProduct = async () => {
-        // Aseguramos que haya un producto para eliminar
-        if (!productToDelete) return; 
-        
-        const { id: productId, name: productName } = productToDelete;
-        
-        const token = localStorage.getItem('authToken');
-        if (!token) {
-            alert("🔒 Error de Sesión: Por favor, inicie sesión nuevamente para realizar esta acción.");
-            setProductToDelete(null); // Cerrar el modal
-            return;
+    // Aseguramos que haya un producto para eliminar
+    if (!productToDelete) return; 
+    
+    const { id: productId, name: productName } = productToDelete;
+    
+    const token = localStorage.getItem('authToken');
+    if (!token) {
+        // 1. REEMPLAZO DEL PRIMER ALERT
+        toast.error("🔒 Error de Sesión: Por favor, inicie sesión nuevamente para realizar esta acción.", {
+            duration: 4000,
+        });
+        setProductToDelete(null); // Cerrar el modal
+        return;
+    }
+
+    try {
+        // Se usa la ruta con /eliminar
+        const response = await fetch(`${API_PRODUCT_DELETE_BASE_URL}/${productId}/eliminar`, {
+            method: 'POST', 
+            headers: {
+                'Authorization': `Bearer ${token}`,
+            },
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.message || `Ocurrió un error al intentar eliminar el producto: ${response.status}`);
         }
 
-        try {
-            // Se usa la ruta con /eliminar tal como la tenías
-            const response = await fetch(`${API_PRODUCT_DELETE_BASE_URL}/${productId}/eliminar`, {
-                method: 'POST', 
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
-            });
+        // 2. REEMPLAZO DEL SEGUNDO ALERT (El que estaba en la línea de la imagen)
+        toast.success(`✅ Éxito: El producto "${productName}" ha sido eliminado permanentemente.`, {
+            duration: 5000, 
+        });
+        fetchProducts();
+        
+    } catch (error) {
+        console.error("Error al eliminar el producto:", error);
+        
+        // 3. REEMPLAZO DEL TERCER ALERT (Añadido en el ejemplo anterior)
+        toast.error(`❌ Falló la eliminación: ${error || "Error desconocido al eliminar el producto."}`, {
+            duration: 6000,
+        });
 
-            if (!response.ok) {
-                const errorData = await response.json();
-                throw new Error(errorData.message || `Ocurrió un error al intentar eliminar el producto: ${response.status}`);
-            }
-
-            // Mensaje de Éxito
-            alert(`✅ Éxito: El producto "${productName}" ha sido eliminado permanentemente.`);
-            fetchProducts();
-            
-        } catch (error) {
-            console.log(error);
-            
-
-        } finally {
-            setProductToDelete(null); // Cerrar el modal al finalizar la operación
-        }
-    };
+    } finally {
+        setProductToDelete(null); // Cerrar el modal al finalizar la operación
+    }
+};
 
     const handleLogout = () => {
         localStorage.removeItem('authToken');

@@ -6,7 +6,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { ChevronRight, CheckCircle, Instagram, Facebook, Twitter, Menu, X, User, LogOut } from "lucide-react"
 import { useRouter } from "next/navigation"
-
+import toast, { Toaster } from 'react-hot-toast'
 import { Button } from "@/components/ui/button"
 import WhatsAppButton from "./components/whatsapp-button"
 import ProductCard from "./components/product-card"

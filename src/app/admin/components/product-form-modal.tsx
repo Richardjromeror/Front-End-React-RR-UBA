@@ -3,7 +3,8 @@
 import { useState, useEffect } from 'react';
 import { useForm, SubmitHandler } from 'react-hook-form';
 import { PlusCircle, Loader2, Pencil, ImageIcon } from 'lucide-react';
-// Importa los componentes de Shadcn/ui
+import toast from 'react-hot-toast'; 
+
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -13,7 +14,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 
 
 // CONSTANTES Y TIPOS
-//const API_BASE_URL = "http://35.175.110.236";
 const API_ENDPOINT = `/api/v1/admin/productos`;
 
 // Opciones de disponibilidad
@@ -38,12 +38,6 @@ interface ProductFormModalProps {
 
 export default function ProductFormModal({ mode, productToEdit, onProductSaved }: ProductFormModalProps) {
     
-    // const MOCK_CATEGORIES = [
-    //     { id: 1, nombre: 'Electrónica' },
-    //     { id: 2, nombre: 'Ropa' },
-    //     { id: 3, nombre: 'Hogar' },
-    // ];
-    
     const [isLoading, setIsLoading] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [apiError, setApiError] = useState<string | null>(null);
@@ -54,25 +48,26 @@ export default function ProductFormModal({ mode, productToEdit, onProductSaved }
         ...productToEdit,
         precio: Number(productToEdit.precio),
         stock: Number(productToEdit.stock),
-        //categoria_id: productToEdit.categoria_id || MOCK_CATEGORIES[0].id, 
         estado_disponibilidad: productToEdit.estado_disponibilidad || 'disponible',
     } : {
         nombre: '',
         descripcion: '',
         precio: 0,
         stock: 0,
-        //categoria_id: MOCK_CATEGORIES[0].id, 
         estado_disponibilidad: 'disponible',
     };
 
     const { 
         register, 
         handleSubmit, 
-        formState: { errors }, 
+        formState: { errors },
         reset, 
         setValue, 
         watch 
-    } = useForm<ProductData>({ defaultValues });
+    } = useForm<ProductData>({ 
+        defaultValues,
+        mode: 'onChange'
+    });
 
     const watchedImageFile = watch('foto_principal');
 
@@ -114,7 +109,8 @@ export default function ProductFormModal({ mode, productToEdit, onProductSaved }
         try {
             const token = localStorage.getItem('authToken');
             if (!token) {
-                throw new Error("No autenticado. Por favor, inicie sesión.");
+                toast.error("🔒 Error de Sesión: Por favor, inicie sesión nuevamente.");
+                throw new Error("No autenticado.");
             }
             
             const formData = new FormData();
@@ -123,7 +119,6 @@ export default function ProductFormModal({ mode, productToEdit, onProductSaved }
             formData.append('precio', String(data.precio));
             formData.append('stock', String(data.stock));
             formData.append('estado_disponibilidad', data.estado_disponibilidad);
-            //formData.append('categoria_id', String(data.categoria_id)); 
             
             if (data.foto_principal && data.foto_principal instanceof FileList && data.foto_principal.length > 0) {
                 formData.append('foto_principal', data.foto_principal[0]);
@@ -156,17 +151,27 @@ export default function ProductFormModal({ mode, productToEdit, onProductSaved }
                 throw new Error(errorMessage);
             }
 
+            const successMessage = isEditMode 
+                ? `✍️ ¡Éxito! El producto "${data.nombre}" ha sido actualizado.` 
+                : `🎉 ¡Creado! El producto "${data.nombre}" ha sido añadido al inventario.`;
+            
+            toast.success(successMessage); 
+
             onProductSaved();
             setIsModalOpen(false);
             
         } catch (error) {
-            console.log(error);
+            console.error("Error al guardar el producto:", error);
             
-            
+            const errorMessage = error instanceof Error ? error.message : "Error desconocido.";
+            toast.error(`❌ Falló la operación: ${errorMessage}`); 
+
         } finally {
             setIsLoading(false);
         }
     };
+
+    const isFormValid = Object.keys(errors).length === 0;
 
     return (
         <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
@@ -190,15 +195,26 @@ export default function ProductFormModal({ mode, productToEdit, onProductSaved }
                 </DialogHeader>
                 
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                    
                     <div className="space-y-2">
                         <Label htmlFor="nombre">Nombre</Label>
-                        <Input id="nombre" {...register('nombre', { required: 'El nombre es obligatorio' })} />
+                        <Input 
+                            id="nombre" 
+                            {...register('nombre', { 
+                                required: 'El nombre del producto es obligatorio' 
+                            })} 
+                        />
                         {errors.nombre && <p className="text-sm text-red-500">{errors.nombre.message}</p>}
                     </div>
 
                     <div className="space-y-2">
                         <Label htmlFor="descripcion">Descripción</Label>
-                        <Textarea id="descripcion" {...register('descripcion', { required: 'La descripción es obligatoria' })} />
+                        <Textarea 
+                            id="descripcion" 
+                            {...register('descripcion', { 
+                                required: 'La descripción es obligatoria' 
+                            })} 
+                        />
                         {errors.descripcion && <p className="text-sm text-red-500">{errors.descripcion.message}</p>}
                     </div>
 
@@ -209,40 +225,31 @@ export default function ProductFormModal({ mode, productToEdit, onProductSaved }
                                 id="precio" 
                                 type="number" 
                                 step="0.01"
-                                {...register('precio', { required: 'El precio es obligatorio', valueAsNumber: true, min: { value: 0, message: 'El precio no puede ser negativo' } })} 
+                                {...register('precio', { 
+                                    required: 'El precio es obligatorio', 
+                                    valueAsNumber: true, 
+                                    min: { value: 0.01, message: 'El precio debe ser mayor a 0' } 
+                                })} 
                             />
                             {errors.precio && <p className="text-sm text-red-500">{errors.precio.message}</p>}
                         </div>
+                        
                         <div className="space-y-2">
                             <Label htmlFor="stock">Stock</Label>
                             <Input 
                                 id="stock" 
                                 type="number" 
-                                {...register('stock', { required: 'El stock es obligatorio', valueAsNumber: true, min: { value: 0, message: 'El stock no puede ser negativo' } })} 
+                                {...register('stock', { 
+                                    required: 'El stock es obligatorio', 
+                                    valueAsNumber: true, 
+                                    min: { value: 0, message: 'El stock no puede ser negativo' } 
+                                })} 
                             />
                             {errors.stock && <p className="text-sm text-red-500">{errors.stock.message}</p>}
                         </div>
                     </div>
 
                     <div className="grid grid-cols-1 gap-4">
-                        {/* <div className="space-y-2">
-                            <Label htmlFor="categoria_id">Categoría</Label>
-                            <Select 
-                                onValueChange={(value:string) => setValue('categoria_id', Number(value))}
-                                defaultValue={String(productToEdit?.categoria_id || MOCK_CATEGORIES[0].id)}
-                            >
-                                <SelectTrigger className="w-full">
-                                    <SelectValue placeholder="Selecciona Categoría" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {MOCK_CATEGORIES.map(cat => (
-                                        <SelectItem key={cat.id} value={String(cat.id)}>{cat.nombre}</SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-                            <input type="hidden" {...register('categoria_id', { valueAsNumber: true, required: 'La categoría es obligatoria' })} />
-                            {errors.categoria_id && <p className="text-sm text-red-500">Debe seleccionar una categoría.</p>}
-                        </div> */}
                         
                         <div className="space-y-2">
                             <Label htmlFor="estado_disponibilidad">Disponibilidad</Label>
@@ -286,7 +293,9 @@ export default function ProductFormModal({ mode, productToEdit, onProductSaved }
                             id="foto_principal" 
                             type="file" 
                             accept="image/*"
-                            {...register('foto_principal', { required: mode === 'create' ? 'La foto principal es obligatoria' : false })} 
+                            {...register('foto_principal', { 
+                                required: mode === 'create' ? 'La foto principal es obligatoria' : false 
+                            })} 
                         />
 
                         {errors.foto_principal && <p className="text-sm text-red-500">Debe seleccionar una imagen.</p>}
@@ -298,7 +307,11 @@ export default function ProductFormModal({ mode, productToEdit, onProductSaved }
                         </div>
                     )}
 
-                    <Button type="submit" className="w-full mt-6" disabled={isLoading}>
+                    <Button 
+                        type="submit" 
+                        className="w-full mt-6" 
+                        disabled={isLoading || !isFormValid} 
+                    >
                         {isLoading ? (
                             <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Guardando...</>
                         ) : (
